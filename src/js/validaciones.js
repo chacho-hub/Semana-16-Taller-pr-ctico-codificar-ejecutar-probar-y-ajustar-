@@ -38,13 +38,10 @@ export function validarVisitante(data) {
     marcarError('correo', 'errorCorreo', 'Escribe un correo valido.');
   }
 
-  // TODO ESTUDIANTE:
-  // Esta validacion esta en nivel basico. Mejora la regla para exigir exactamente 10 digitos.
-  // Pista: puedes usar /^\d{10}$/ y documentar la mejora en docs/05-informe-incremento.md.
   const telefono = limpiarTexto(data.telefono).replace(/\D/g, '');
-  if (telefono.length < 7) {
-    errores.push('El telefono debe tener al menos 7 digitos.');
-    marcarError('telefono', 'errorTelefono', 'El telefono esta incompleto. Reto: exige 10 digitos.');
+  if (!/^\d{10}$/.test(telefono)) {
+    errores.push('El telefono debe tener exactamente 10 digitos.');
+    marcarError('telefono', 'errorTelefono', 'El telefono debe tener 10 digitos numericos sin espacios ni simbolos.');
   }
 
   if (!limpiarTexto(data.interes)) {

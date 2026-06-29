@@ -45,9 +45,9 @@ export async function cargarVisitantes() {
 }
 
 async function eliminarVisitante(id) {
-  // TODO ESTUDIANTE:
-  // Esta confirmacion ya funciona, pero puedes mejorar el mensaje y documentar por que es importante evitar eliminaciones accidentales.
-  const confirmado = await confirmarAccion('Estas seguro de eliminar este visitante?');
+  const confirmado = await confirmarAccion(
+    'Eliminaras este visitante de la base de datos. Esta accion es irreversible. ¿Deseas continuar?'
+  );
   if (!confirmado) return;
 
   try {
